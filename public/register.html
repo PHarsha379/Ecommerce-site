@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Register</title>
+
+<link rel="stylesheet" href="styles.css">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#f5f5f5;
+}
+
+.register-container{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.register-box{
+width:350px;
+background:white;
+padding:35px;
+border-radius:8px;
+box-shadow:0 3px 10px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+.register-box h2{
+margin-bottom:20px;
+}
+
+.register-box input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:4px;
+}
+
+.register-box button{
+width:100%;
+padding:10px;
+background:#2d5be3;
+color:white;
+border:none;
+border-radius:4px;
+cursor:pointer;
+font-size:16px;
+}
+
+.register-box button:hover{
+background:#1c44b5;
+}
+
+.register-box p{
+margin-top:15px;
+}
+
+.register-box a{
+color:#2d5be3;
+text-decoration:none;
+}
+
+.error{
+color:red;
+font-size:14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="register-container">
+
+<div class="register-box">
+
+<h2>Create Account</h2>
+
+<input id="name" placeholder="Full Name">
+
+<input id="email" placeholder="Email">
+
+<input id="mobile" placeholder="Mobile Number">
+
+<input id="password" type="password" placeholder="Password">
+
+<input id="confirm" type="password" placeholder="Confirm Password">
+
+<p class="error" id="error"></p>
+
+<button onclick="register()">Register</button>
+
+<p>Already have an account? <a href="login.html">Login</a></p>
+
+</div>
+
+</div>
+
+<script>
+
+async function register(){
+
+const name=document.getElementById("name").value
+const email=document.getElementById("email").value
+const mobile=document.getElementById("mobile").value
+const password=document.getElementById("password").value
+const confirm=document.getElementById("confirm").value
+const error=document.getElementById("error")
+
+error.innerText=""
+
+// EMAIL VALIDATION
+const emailPattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/
+
+if(!email.match(emailPattern)){
+error.innerText="Invalid email format"
+return
+}
+
+// MOBILE VALIDATION
+if(mobile.length!==10 || isNaN(mobile)){
+error.innerText="Mobile number must be 10 digits"
+return
+}
+
+// PASSWORD LENGTH
+if(password.length<6){
+error.innerText="Password must be at least 6 characters"
+return
+}
+
+// PASSWORD MATCH
+if(password!==confirm){
+error.innerText="Passwords do not match"
+return
+}
+
+try{
+
+await fetch("http://localhost:5000/api/auth/register",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+name,
+email,
+mobile,
+password
+})
+
+})
+
+alert("Registration successful")
+
+window.location="login.html"
+
+}catch(err){
+
+error.innerText="Server error"
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>

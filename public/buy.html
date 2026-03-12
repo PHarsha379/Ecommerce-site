@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Checkout</title>
+
+<link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+<div class="checkout-container">
+
+<div class="checkout-box">
+
+<h1>Checkout</h1>
+
+<form id="orderForm">
+
+<label>Full Name</label>
+<input id="fullname" required>
+
+<label>Phone</label>
+<input id="phone" required>
+
+<label>Address</label>
+<textarea id="address" required></textarea>
+
+<label>Pincode</label>
+<input id="pincode" required>
+
+<button type="submit">Place Order</button>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("orderForm").addEventListener("submit",async function(e){
+
+e.preventDefault()
+
+const order={
+
+fullname:document.getElementById("fullname").value,
+phone:document.getElementById("phone").value,
+address:document.getElementById("address").value,
+pincode:document.getElementById("pincode").value,
+
+product:localStorage.getItem("productName"),
+price:localStorage.getItem("productPrice")
+
+}
+
+await fetch("http://localhost:5000/api/order",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify(order)
+
+})
+
+window.location="thankyou.html"
+
+})
+
+</script>
+
+</body>
+</html>
